@@ -189,6 +189,50 @@
   --breakpoint-2xl: 1400px;
 }
 
+[data-theme="dark"] {
+  --color-primary: #6ea8fe;
+  --color-primary-light: #17263d;
+  --color-primary-dark: #9fc2ff;
+  --color-success: #44c48a;
+  --color-success-light: #123224;
+  --color-danger: #ff7b88;
+  --color-danger-light: #3a1820;
+  --color-warning: #f5c15c;
+  --color-warning-light: #3c3011;
+  --color-info: #63d5ff;
+  --color-info-light: #123340;
+  --color-white: #0f1726;
+  --color-light: #111c2d;
+  --color-gray-100: #111c2d;
+  --color-gray-200: #1a2940;
+  --color-gray-300: #2a3b56;
+  --color-gray-400: #526783;
+  --color-gray-500: #7d90ab;
+  --color-gray-600: #9fb1c9;
+  --color-gray-700: #c6d4e6;
+  --color-gray-800: #dbe6f4;
+  --color-gray-900: #edf3fb;
+  --color-dark: #edf3fb;
+  --color-black: #08111d;
+  --color-border: #2a3b56;
+  --color-background: #0b1420;
+  --color-text: #edf3fb;
+  --color-text-muted: #9fb1c9;
+  --form-control-focus-shadow: 0 0 0 0.2rem rgba(110, 168, 254, 0.25);
+  --card-background: #111c2d;
+  --card-border: 1px solid #23344d;
+  --card-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+  --table-row-hover-bg: #17263d;
+  --table-stripe-bg: #122032;
+  --modal-backdrop-bg: rgba(2, 6, 12, 0.72);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 3px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 18px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 16px 28px rgba(0, 0, 0, 0.32);
+  --shadow-xl: 0 24px 40px rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 3px rgba(110, 168, 254, 0.28);
+}
+
 /* ================================================================
    APPLY TOKENS TO ELEMENTS
    ================================================================ */
@@ -199,6 +243,10 @@ body {
   line-height: var(--line-height-normal);
   color: var(--color-text);
   background-color: var(--color-background);
+}
+
+[data-theme="dark"] body {
+  color-scheme: dark;
 }
 
 h1, h2, h3, h4, h5, h6 {

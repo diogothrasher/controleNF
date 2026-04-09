@@ -67,6 +67,21 @@ Design tokens are CSS custom properties defined in `/static/css/design-tokens.cs
 | Components | `--{component}-` | `--button-padding-y`, `--form-control-padding` |
 | Shadows | `--shadow-` | `--shadow-md`, `--shadow-lg` |
 
+### Theme Support
+
+The design system now supports two visual themes without changing page structure:
+
+- `light` (default)
+- `dark`
+
+Theme activation is controlled by the `data-theme` attribute on the root document and persisted in browser `localStorage` under `secon-theme`.
+
+```html
+<html data-theme="dark">
+```
+
+This allows gradual dark-mode adoption while preserving the existing Bootstrap + template structure.
+
 ---
 
 ## Color Palette

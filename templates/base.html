@@ -7,6 +7,20 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Controle NF</title>
+  <script>
+    (function () {
+      var storedTheme = null;
+      try {
+        storedTheme = localStorage.getItem('secon-theme');
+      } catch (error) {
+        storedTheme = null;
+      }
+
+      var preferredDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = storedTheme || (preferredDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
@@ -28,6 +42,10 @@
           <div class="brand-sub">Gestão Municipal</div>
         </div>
       </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
+        <span class="theme-toggle-label">Modo escuro</span>
+      </button>
       <nav class="nav flex-column">
         <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
           <i class="bi bi-grid"></i> Dashboard
@@ -99,9 +117,14 @@
           <i class="bi bi-list"></i>
         </button>
         <div class="fw-semibold">Controle NF</div>
-        <a href="/accounts/logout/" class="btn btn-outline-secondary" aria-label="Sair">
-          <i class="bi bi-box-arrow-right"></i>
-        </a>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary theme-toggle-mobile" id="themeToggleMobile" aria-label="Alternar modo escuro">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+          <a href="/accounts/logout/" class="btn btn-outline-secondary" aria-label="Sair">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+        </div>
       </div>
       {% if messages %}
         <div class="container-fluid mt-1 px-0">
@@ -121,6 +144,52 @@
   <script src="/static/js/input-masks.js?v=20260224-1"></script>
   <script src="/static/js/feedback.js"></script>
   <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var mobileToggle = document.getElementById('themeToggleMobile');
+
+      function currentTheme() {
+        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        var isDark = theme === 'dark';
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        try {
+          localStorage.setItem('secon-theme', isDark ? 'dark' : 'light');
+        } catch (error) {
+        }
+
+        [toggle, mobileToggle].forEach(function (button) {
+          if (!button) return;
+          var icon = button.querySelector('i');
+          if (icon) {
+            icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+          }
+          button.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+        });
+
+        var label = toggle ? toggle.querySelector('.theme-toggle-label') : null;
+        if (label) {
+          label.textContent = isDark ? 'Modo claro' : 'Modo escuro';
+        }
+      }
+
+      function toggleTheme() {
+        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      }
+
+      if (toggle) {
+        toggle.addEventListener('click', toggleTheme);
+      }
+      if (mobileToggle) {
+        mobileToggle.addEventListener('click', toggleTheme);
+      }
+
+      applyTheme(currentTheme());
+    })();
+
     (function () {
       var appShell = document.getElementById('appShell');
       var toggle = document.getElementById('sidebarToggle');

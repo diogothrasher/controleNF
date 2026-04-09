@@ -224,6 +224,10 @@
   pointer-events: none;
 }
 
+[data-theme="dark"] .list-loading::after {
+  background: rgba(7, 13, 22, 0.72);
+}
+
 /* ================================================================
    ACCESSIBILITY - FOCUS STATES
    ================================================================ */
