@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-title mb-3">Consulta de Documentos</div>
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar por número ou placa..." value="{{ termo }}">
+  </form>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <h6>Notas Fiscais</h6>
+  {% if nfs %}
+    <ul class="list-group list-group-flush">
+      {% for nf in nfs %}
+        <li class="list-group-item">NF {{ nf.numero }}/{{ nf.serie }} - {{ nf.fornecedor.razao_social }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="text-muted">Sem resultados</div>
+  {% endif %}
+</div>
+
+<div class="card-soft p-3">
+  <h6>Tickets</h6>
+  {% if tickets %}
+    <ul class="list-group list-group-flush">
+      {% for t in tickets %}
+        <li class="list-group-item">{{ t.placa_veiculo }} - {{ t.data }} {{ t.horario }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="text-muted">Sem resultados</div>
+  {% endif %}
+</div>
+{% endblock %}

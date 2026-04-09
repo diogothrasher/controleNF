@@ -1,0 +1,32 @@
+{#
+  Empty state template
+  Shows when no results are found
+  Usage: {% include "partials/empty_state.html" with title="Nenhuma nota encontrada" message="Clique em novo para criar" action_url="/notas/criar/" action_label="Nova Nota" %}
+#}
+
+<div class="empty-state">
+  <div class="empty-state-icon">
+    {% if icon %}
+      <i class="{{ icon }}"></i>
+    {% else %}
+      <i class="bi bi-inbox"></i>
+    {% endif %}
+  </div>
+
+  <h5 class="empty-state-title">
+    {{ title|default:"Nenhum resultado encontrado" }}
+  </h5>
+
+  <p class="empty-state-message">
+    {{ message|default:"Tente ajustar seus critérios de busca ou crie um novo item." }}
+  </p>
+
+  {% if action_url %}
+    <div class="empty-state-action">
+      <a href="{{ action_url }}" class="btn btn-primary">
+        {% if action_icon %}<i class="{{ action_icon }} me-2"></i>{% endif %}
+        {{ action_label|default:"Novo" }}
+      </a>
+    </div>
+  {% endif %}
+</div>

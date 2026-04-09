@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">{{ title }}</div>
+    <div class="page-sub">{{ subtitle }}</div>
+  </div>
+  <div>
+    <a class="btn btn-outline-secondary" href="{{ back_url }}">Voltar</a>
+  </div>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label" for="{{ form.arquivo.id_for_label }}">{{ form.arquivo.label }}</label>
+        {{ form.arquivo }}
+        {% if form.arquivo.help_text %}<div class="form-text">{{ form.arquivo.help_text }}</div>{% endif %}
+        {% for error in form.arquivo.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="{{ form.aba.id_for_label }}">{{ form.aba.label }}</label>
+        {{ form.aba }}
+        {% if form.aba.help_text %}<div class="form-text">{{ form.aba.help_text }}</div>{% endif %}
+        {% for error in form.aba.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+      {% for error in form.non_field_errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Importar planilha</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  <div class="fw-semibold mb-2">Layout da planilha</div>
+  <p class="mb-2 small text-muted">
+    Campos obrigatórios (exatos):
+    {% for col in required_columns %}<code>{{ col }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% if optional_columns %}
+  <p class="mb-2 small text-muted">
+    Campos opcionais (exatos):
+    {% for col in optional_columns %}<code>{{ col }}</code>{% if not forloop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% endif %}
+  <p class="mb-0 small text-muted">A planilha deve ser adaptada manualmente para esse layout antes da importação.</p>
+</div>
+{% endblock %}

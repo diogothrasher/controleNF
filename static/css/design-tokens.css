@@ -1,0 +1,374 @@
+/**
+ * SECON Design System - CSS Custom Properties (Tokens)
+ * Single source of truth for design consistency
+ *
+ * Structure:
+ *   - Color Palette
+ *   - Spacing Scale
+ *   - Typography
+ *   - Component Patterns
+ *   - Shadows & Effects
+ *   - Transitions
+ */
+
+:root {
+  /* ================================================================
+     COLOR PALETTE
+     ================================================================ */
+
+  /* Primary Brand Colors */
+  --color-primary: #0d6efd;        /* Bootstrap primary blue */
+  --color-primary-light: #e7f1ff;  /* Light variant */
+  --color-primary-dark: #0a58ca;   /* Dark variant */
+
+  /* Semantic Colors */
+  --color-success: #198754;         /* Bootstrap success green */
+  --color-success-light: #d1e7dd;  /* Light variant */
+  --color-danger: #dc3545;          /* Bootstrap danger red */
+  --color-danger-light: #f8d7da;   /* Light variant */
+  --color-warning: #ffc107;         /* Bootstrap warning yellow */
+  --color-warning-light: #fff3cd;  /* Light variant */
+  --color-info: #0dcaf0;            /* Bootstrap info cyan */
+  --color-info-light: #d1ecf1;     /* Light variant */
+
+  /* Neutral Colors */
+  --color-white: #ffffff;
+  --color-light: #f8f9fa;
+  --color-gray-100: #f8f9fa;
+  --color-gray-200: #e9ecef;
+  --color-gray-300: #dee2e6;
+  --color-gray-400: #ced4da;
+  --color-gray-500: #adb5bd;
+  --color-gray-600: #6c757d;
+  --color-gray-700: #495057;
+  --color-gray-800: #343a40;
+  --color-gray-900: #212529;
+  --color-dark: #212529;
+  --color-black: #000000;
+
+  /* Functional Colors */
+  --color-error: var(--color-danger);
+  --color-disabled: var(--color-gray-400);
+  --color-border: var(--color-gray-300);
+  --color-background: var(--color-gray-100);
+  --color-text: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+
+  /* ================================================================
+     SPACING SCALE
+     ================================================================ */
+
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+
+  /* Grid/Layout Spacing */
+  --gap-xs: 0.5rem;
+  --gap-sm: 1rem;
+  --gap-md: 1.5rem;
+  --gap-lg: 2rem;
+
+  /* Padding/Margin for Components */
+  --padding-form-field: var(--spacing-md);
+  --padding-card: var(--spacing-lg);
+  --padding-button: 0.5rem 1rem;
+  --margin-form-group: var(--spacing-md);
+
+  /* ================================================================
+     TYPOGRAPHY
+     ================================================================ */
+
+  /* Font Families */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.25rem;   /* 20px */
+  --font-size-2xl: 1.5rem;   /* 24px */
+  --font-size-3xl: 1.875rem; /* 30px */
+  --font-size-4xl: 2.25rem;  /* 36px */
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ================================================================
+     COMPONENT PATTERNS
+     ================================================================ */
+
+  /* Buttons */
+  --button-padding-y: 0.5rem;
+  --button-padding-x: 1rem;
+  --button-font-size: var(--font-size-base);
+  --button-border-radius: 0.25rem;
+  --button-min-height: 44px;   /* WCAG touch target */
+  --button-min-width: 44px;
+  --button-transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+
+  /* Forms */
+  --form-label-font-weight: 500;
+  --form-label-font-size: var(--font-size-base);
+  --form-label-margin-bottom: var(--spacing-sm);
+  --form-control-padding: 0.5rem 0.75rem;
+  --form-control-height: 2.5rem;
+  --form-control-border: 1px solid var(--color-border);
+  --form-control-border-radius: 0.25rem;
+  --form-control-focus-color: var(--color-primary);
+  --form-control-focus-border-color: var(--color-primary);
+  --form-control-focus-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+
+  /* Cards */
+  --card-padding: var(--spacing-lg);
+  --card-border: 1px solid var(--color-border);
+  --card-border-radius: 0.25rem;
+  --card-background: var(--color-white);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+
+  /* Tables */
+  --table-padding: 0.75rem;
+  --table-border: 1px solid var(--color-border);
+  --table-row-hover-bg: var(--color-gray-100);
+  --table-stripe-bg: var(--color-gray-50, #f9fafb);
+
+  /* Modals */
+  --modal-border: var(--color-border);
+  --modal-border-radius: 0.25rem;
+  --modal-padding: var(--spacing-lg);
+  --modal-backdrop-bg: rgba(0, 0, 0, 0.5);
+
+  /* Alerts */
+  --alert-padding: var(--spacing-md);
+  --alert-margin-bottom: var(--spacing-md);
+  --alert-border-radius: 0.25rem;
+
+  /* ================================================================
+     SHADOWS & EFFECTS
+     ================================================================ */
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  --focus-ring: 0 0 0 3px rgba(13, 110, 253, 0.25);
+
+  /* ================================================================
+     TRANSITIONS & ANIMATIONS
+     ================================================================ */
+
+  --transition-base: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  --transition-duration-fast: 0.1s;
+  --transition-duration-normal: 0.15s;
+  --transition-duration-slow: 0.3s;
+
+  /* ================================================================
+     RESPONSIVE BREAKPOINTS
+     ================================================================ */
+
+  --breakpoint-xs: 0;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+}
+
+/* ================================================================
+   APPLY TOKENS TO ELEMENTS
+   ================================================================ */
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+}
+
+h4 {
+  font-size: var(--font-size-xl);
+}
+
+h5 {
+  font-size: var(--font-size-lg);
+}
+
+h6 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Labels */
+label {
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-base);
+}
+
+.form-label {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--form-label-margin-bottom);
+}
+
+/* Form Controls */
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea,
+select {
+  padding: var(--form-control-padding);
+  font-size: var(--font-size-base);
+  border: var(--form-control-border);
+  border-radius: var(--form-control-border-radius);
+  transition: var(--transition-base);
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--form-control-focus-border-color);
+  box-shadow: var(--form-control-focus-shadow);
+  outline: none;
+}
+
+/* Buttons */
+.btn {
+  min-height: var(--button-min-height);
+  min-width: var(--button-min-width);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--button-border-radius);
+  transition: var(--button-transition);
+  cursor: pointer;
+}
+
+.btn:focus {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+/* Cards */
+.card,
+.card-soft {
+  padding: var(--card-padding);
+  border: var(--card-border);
+  border-radius: var(--card-border-radius);
+  background-color: var(--card-background);
+  box-shadow: var(--card-shadow);
+}
+
+/* Alerts */
+.alert {
+  padding: var(--alert-padding);
+  margin-bottom: var(--alert-margin-bottom);
+  border-radius: var(--alert-border-radius);
+}
+
+/* Tables */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-gray-100);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tbody tr:hover {
+  background-color: var(--table-row-hover-bg);
+}
+
+.table td, .table th {
+  padding: var(--table-padding);
+  border: var(--table-border);
+}
+
+/* Modals */
+.modal-content {
+  border: var(--modal-border);
+  border-radius: var(--modal-border-radius);
+}
+
+.modal-body,
+.modal-header,
+.modal-footer {
+  padding: var(--modal-padding);
+}
+
+/* ================================================================
+   DARK MODE SUPPORT (Future)
+   ================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  /* Dark mode colors can be added here */
+  /* Currently using light theme only */
+}
+
+/* ================================================================
+   FOCUS INDICATORS FOR ACCESSIBILITY
+   ================================================================ */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ================================================================
+   PRINT STYLES
+   ================================================================ */
+
+@media print {
+  body {
+    background-color: var(--color-white);
+  }
+
+  .btn,
+  .btn-close {
+    display: none;
+  }
+}

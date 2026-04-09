@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Servidores</div>
+    <div class="page-sub">Gerencie os servidores municipais</div>
+  </div>
+  <div>
+    <a class="btn btn-outline-secondary" href="/cadastros/servidores/importar/">Importar</a>
+    <a class="btn btn-primary" href="/cadastros/servidores/novo/">Novo Servidor</a>
+  </div>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar servidores..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if servidores %}
+    <div class="list-group list-group-flush">
+      {% for s in servidores %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <div class="fw-semibold">{{ s.nome }}</div>
+          <div class="text-muted">{{ s.secretaria.sigla }}</div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <a href="/cadastros/servidores/{{ s.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+          {% if request.user.username|lower == "diogo" %}
+            <form method="post" action="/excluir/servidor/{{ s.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+              {% csrf_token %}
+              <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhum servidor encontrado</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,422 @@
+{
+  "secretaria": {
+    "nome": "Secretaria",
+    "descricao": "Secretarias municipais",
+    "campos": [
+      {
+        "nome": "nome",
+        "tipo": "texto",
+        "descricao": "Nome completo da secretaria",
+        "obrigatorio": true
+      },
+      {
+        "nome": "sigla",
+        "tipo": "texto",
+        "descricao": "Sigla da secretaria (ex: SEMAD)",
+        "obrigatorio": true
+      },
+      {
+        "nome": "responsavel",
+        "tipo": "texto",
+        "descricao": "Nome do secretário responsável",
+        "obrigatorio": false
+      },
+      {
+        "nome": "telefone",
+        "tipo": "texto",
+        "descricao": "Telefone de contato",
+        "obrigatorio": false
+      },
+      {
+        "nome": "email",
+        "tipo": "texto",
+        "descricao": "E-mail institucional",
+        "obrigatorio": false
+      },
+      {
+        "nome": "ativa",
+        "tipo": "booleano",
+        "descricao": "Se a secretaria está ativa",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "servidor": {
+    "nome": "Servidor",
+    "descricao": "Servidores públicos municipais",
+    "campos": [
+      {
+        "nome": "nome",
+        "tipo": "texto",
+        "descricao": "Nome completo do servidor",
+        "obrigatorio": true
+      },
+      {
+        "nome": "matricula",
+        "tipo": "texto",
+        "descricao": "Número da matrícula funcional",
+        "obrigatorio": true
+      },
+      {
+        "nome": "cargo",
+        "tipo": "texto",
+        "descricao": "Cargo do servidor",
+        "obrigatorio": true
+      },
+      {
+        "nome": "secretaria_id",
+        "tipo": "referência",
+        "descricao": "Secretaria onde está lotado",
+        "obrigatorio": false
+      },
+      {
+        "nome": "email",
+        "tipo": "texto",
+        "descricao": "E-mail institucional",
+        "obrigatorio": false
+      },
+      {
+        "nome": "telefone",
+        "tipo": "texto",
+        "descricao": "Telefone de contato",
+        "obrigatorio": false
+      },
+      {
+        "nome": "ativo",
+        "tipo": "booleano",
+        "descricao": "Se o servidor está ativo",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "fornecedor": {
+    "nome": "Fornecedor",
+    "descricao": "Fornecedores cadastrados",
+    "campos": [
+      {
+        "nome": "razao_social",
+        "tipo": "texto",
+        "descricao": "Razão social da empresa",
+        "obrigatorio": true
+      },
+      {
+        "nome": "nome_fantasia",
+        "tipo": "texto",
+        "descricao": "Nome fantasia",
+        "obrigatorio": false
+      },
+      {
+        "nome": "cnpj",
+        "tipo": "texto",
+        "descricao": "CNPJ do fornecedor",
+        "obrigatorio": true
+      },
+      {
+        "nome": "inscricao_estadual",
+        "tipo": "texto",
+        "descricao": "Inscrição estadual",
+        "obrigatorio": false
+      },
+      {
+        "nome": "endereco",
+        "tipo": "texto",
+        "descricao": "Endereço completo",
+        "obrigatorio": false
+      },
+      {
+        "nome": "cidade",
+        "tipo": "texto",
+        "descricao": "Cidade",
+        "obrigatorio": false
+      },
+      {
+        "nome": "uf",
+        "tipo": "texto",
+        "descricao": "Estado (UF)",
+        "obrigatorio": false
+      },
+      {
+        "nome": "cep",
+        "tipo": "texto",
+        "descricao": "CEP",
+        "obrigatorio": false
+      },
+      {
+        "nome": "telefone",
+        "tipo": "texto",
+        "descricao": "Telefone de contato",
+        "obrigatorio": false
+      },
+      {
+        "nome": "email",
+        "tipo": "texto",
+        "descricao": "E-mail de contato",
+        "obrigatorio": false
+      },
+      {
+        "nome": "banco",
+        "tipo": "texto",
+        "descricao": "Banco para pagamento",
+        "obrigatorio": false
+      },
+      {
+        "nome": "agencia",
+        "tipo": "texto",
+        "descricao": "Agência bancária",
+        "obrigatorio": false
+      },
+      {
+        "nome": "conta",
+        "tipo": "texto",
+        "descricao": "Conta bancária",
+        "obrigatorio": false
+      },
+      {
+        "nome": "ativo",
+        "tipo": "booleano",
+        "descricao": "Se o fornecedor está ativo",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "empenho": {
+    "nome": "Empenho",
+    "descricao": "Empenhos orçamentários",
+    "campos": [
+      {
+        "nome": "numero",
+        "tipo": "texto",
+        "descricao": "Número do empenho",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ano",
+        "tipo": "número",
+        "descricao": "Ano do empenho",
+        "obrigatorio": true
+      },
+      {
+        "nome": "data_emissao",
+        "tipo": "data",
+        "descricao": "Data de emissão",
+        "obrigatorio": false
+      },
+      {
+        "nome": "fornecedor_id",
+        "tipo": "referência",
+        "descricao": "Fornecedor vinculado",
+        "obrigatorio": true
+      },
+      {
+        "nome": "secretaria_id",
+        "tipo": "referência",
+        "descricao": "Secretaria solicitante",
+        "obrigatorio": false
+      },
+      {
+        "nome": "valor_total",
+        "tipo": "número",
+        "descricao": "Valor total do empenho",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor_utilizado",
+        "tipo": "número",
+        "descricao": "Valor já utilizado",
+        "obrigatorio": false
+      },
+      {
+        "nome": "dotacao_orcamentaria",
+        "tipo": "texto",
+        "descricao": "Dotação orçamentária",
+        "obrigatorio": false
+      },
+      {
+        "nome": "elemento_despesa",
+        "tipo": "texto",
+        "descricao": "Elemento de despesa",
+        "obrigatorio": false
+      },
+      {
+        "nome": "fonte_recurso",
+        "tipo": "texto",
+        "descricao": "Fonte de recurso",
+        "obrigatorio": false
+      },
+      {
+        "nome": "objeto",
+        "tipo": "texto",
+        "descricao": "Objeto/descrição",
+        "obrigatorio": false
+      },
+      {
+        "nome": "tipo",
+        "tipo": "lista",
+        "descricao": "Tipo: ordinario, estimativo, global",
+        "obrigatorio": false
+      },
+      {
+        "nome": "status",
+        "tipo": "lista",
+        "descricao": "Status: ativo, anulado, encerrado",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "nota_fiscal": {
+    "nome": "Nota Fiscal",
+    "descricao": "Notas fiscais e documentos",
+    "campos": [
+      {
+        "nome": "numero",
+        "tipo": "texto",
+        "descricao": "Número da nota fiscal",
+        "obrigatorio": true
+      },
+      {
+        "nome": "serie",
+        "tipo": "texto",
+        "descricao": "Série da nota fiscal",
+        "obrigatorio": false
+      },
+      {
+        "nome": "tipo",
+        "tipo": "lista",
+        "descricao": "Tipo: nf_servico, nf_produto, nf_eletronica, fatura, recibo",
+        "obrigatorio": true
+      },
+      {
+        "nome": "data_emissao",
+        "tipo": "data",
+        "descricao": "Data de emissão",
+        "obrigatorio": true
+      },
+      {
+        "nome": "data_recebimento",
+        "tipo": "data",
+        "descricao": "Data de recebimento",
+        "obrigatorio": false
+      },
+      {
+        "nome": "fornecedor_id",
+        "tipo": "referência",
+        "descricao": "Fornecedor",
+        "obrigatorio": true
+      },
+      {
+        "nome": "empenho_id",
+        "tipo": "referência",
+        "descricao": "Empenho vinculado",
+        "obrigatorio": false
+      },
+      {
+        "nome": "secretaria_atual_id",
+        "tipo": "referência",
+        "descricao": "Secretaria atual",
+        "obrigatorio": false
+      },
+      {
+        "nome": "secretaria_origem_id",
+        "tipo": "referência",
+        "descricao": "Secretaria de origem",
+        "obrigatorio": false
+      },
+      {
+        "nome": "valor",
+        "tipo": "número",
+        "descricao": "Valor da nota fiscal",
+        "obrigatorio": true
+      },
+      {
+        "nome": "descricao",
+        "tipo": "texto",
+        "descricao": "Descrição dos produtos/serviços",
+        "obrigatorio": false
+      },
+      {
+        "nome": "status",
+        "tipo": "lista",
+        "descricao": "Status: recebida, em_analise, liquidada, aguardando_pagamento, paga, devolvida, cancelada",
+        "obrigatorio": false
+      },
+      {
+        "nome": "data_liquidacao",
+        "tipo": "data",
+        "descricao": "Data da liquidação",
+        "obrigatorio": false
+      },
+      {
+        "nome": "data_pagamento",
+        "tipo": "data",
+        "descricao": "Data do pagamento",
+        "obrigatorio": false
+      },
+      {
+        "nome": "observacoes",
+        "tipo": "texto",
+        "descricao": "Observações gerais",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "movimentacao": {
+    "nome": "Movimentação",
+    "descricao": "Histórico de tramitação das NFs",
+    "campos": [
+      {
+        "nome": "nota_fiscal_id",
+        "tipo": "referência",
+        "descricao": "Nota fiscal",
+        "obrigatorio": true
+      },
+      {
+        "nome": "data_movimentacao",
+        "tipo": "data/hora",
+        "descricao": "Data e hora da movimentação",
+        "obrigatorio": false
+      },
+      {
+        "nome": "secretaria_origem_id",
+        "tipo": "referência",
+        "descricao": "Secretaria de origem",
+        "obrigatorio": false
+      },
+      {
+        "nome": "secretaria_destino_id",
+        "tipo": "referência",
+        "descricao": "Secretaria de destino",
+        "obrigatorio": false
+      },
+      {
+        "nome": "servidor_id",
+        "tipo": "referência",
+        "descricao": "Servidor responsável",
+        "obrigatorio": false
+      },
+      {
+        "nome": "tipo_movimentacao",
+        "tipo": "lista",
+        "descricao": "Tipo: recebimento, encaminhamento, devolucao, liquidacao, pagamento",
+        "obrigatorio": true
+      },
+      {
+        "nome": "status_anterior",
+        "tipo": "texto",
+        "descricao": "Status anterior da NF",
+        "obrigatorio": false
+      },
+      {
+        "nome": "status_novo",
+        "tipo": "texto",
+        "descricao": "Novo status da NF",
+        "obrigatorio": false
+      },
+      {
+        "nome": "observacao",
+        "tipo": "texto",
+        "descricao": "Observações",
+        "obrigatorio": false
+      }
+    ]
+  }
+}

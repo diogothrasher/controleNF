@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Fornecedores</div>
+    <div class="page-sub">Gerencie os fornecedores cadastrados</div>
+  </div>
+  <div>
+    <a class="btn btn-outline-secondary" href="/cadastros/fornecedores/importar/">Importar</a>
+    <a class="btn btn-primary" href="/cadastros/fornecedores/novo/">Novo Fornecedor</a>
+  </div>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar fornecedores..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if fornecedores %}
+    <div class="list-group list-group-flush">
+      {% for f in fornecedores %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <div class="fw-semibold">{{ f.razao_social }}</div>
+          <div class="text-muted">{{ f.cnpj_cpf }}</div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <span class="badge bg-success">{% if f.ativo %}Ativo{% else %}Inativo{% endif %}</span>
+          <a href="/cadastros/fornecedores/{{ f.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+          {% if request.user.username|lower == "diogo" %}
+            <form method="post" action="/excluir/fornecedor/{{ f.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+              {% csrf_token %}
+              <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhum fornecedor encontrado</div>
+  {% endif %}
+</div>
+{% endblock %}

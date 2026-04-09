@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load currency %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Despesas</div>
+    <div class="page-sub">Gerencie as despesas cadastradas</div>
+  </div>
+  <div>
+    <a class="btn btn-outline-secondary" href="/cadastros/despesas/importar/">Importar</a>
+    <a class="btn btn-primary" href="/cadastros/despesas/novo/">Nova Despesa</a>
+  </div>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar despesas..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if despesas %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Secretaria</th>
+            <th>Valor</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in despesas %}
+          <tr>
+            <td>{{ d.numero_despesa }}</td>
+            <td>{{ d.secretaria.sigla }}</td>
+            <td>R$ {{ d.valor_despesa|br_money }}</td>
+            <td>
+              <div class="d-flex gap-2">
+                <a href="/cadastros/despesas/{{ d.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+                {% if request.user.username|lower == "diogo" %}
+                  <form method="post" action="/excluir/despesa/{{ d.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+                    {% csrf_token %}
+                    <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhuma despesa cadastrada</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Controle Interno</div>
+    <div class="page-sub">Análise e tramitação de documentos pela Secretaria de Controle Interno</div>
+  </div>
+  <a class="btn btn-primary" href="/controle/novo/">Registrar Entrada</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="text-muted">Aguardando Análise</div>
+      <div class="fs-4 fw-bold">{{ counts.aguardando }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="text-muted">Em Análise</div>
+      <div class="fs-4 fw-bold">{{ counts.analise }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="text-muted">Finalizados</div>
+      <div class="fs-4 fw-bold">{{ counts.finalizado }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <div class="d-flex gap-2 mb-2">
+    <a class="btn btn-sm btn-light" href="/controle/">Todos</a>
+    <a class="btn btn-sm btn-light" href="/controle/?status=aguardando">Aguardando</a>
+    <a class="btn btn-sm btn-light" href="/controle/?status=em_analise">Em Análise</a>
+    <a class="btn btn-sm btn-light" href="/controle/?status=finalizado">Finalizados</a>
+  </div>
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar documento..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if registros %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Documento</th>
+            <th>Status</th>
+            <th>Chegada</th>
+            <th>Saída</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in registros %}
+          <tr>
+            <td>{{ r.get_tipo_documento_display }} {{ r.documento_id }}</td>
+            <td>{{ r.get_status_analise_display }}</td>
+            <td>{{ r.data_chegada }}</td>
+            <td>{{ r.data_saida }}</td>
+            <td>
+              <div class="d-flex gap-2">
+                <a href="/controle/{{ r.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+                {% if request.user.username|lower == "diogo" %}
+                  <form method="post" action="/excluir/controle/{{ r.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+                    {% csrf_token %}
+                    <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhum registro encontrado</div>
+  {% endif %}
+</div>
+{% endblock %}

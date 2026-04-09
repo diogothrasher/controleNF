@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Movimentações</div>
+    <div class="page-sub">Histórico de tramitação das notas fiscais</div>
+  </div>
+  <a class="btn btn-primary" href="/documentos/movimentacoes/novo/">Nova Movimentação</a>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar por nota fiscal..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if movimentacoes %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Documento</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in movimentacoes %}
+          <tr>
+            <td>{{ m.get_tipo_documento_display }}</td>
+            <td>{{ m.documento_id }}</td>
+            <td>{{ m.data_movimentacao }}</td>
+            <td>{{ m.status_anterior }} → {{ m.status_novo }}</td>
+            <td>
+              <div class="d-flex gap-2">
+                <a href="/documentos/movimentacoes/{{ m.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+                {% if request.user.username|lower == "diogo" %}
+                  <form method="post" action="/excluir/movimentacao/{{ m.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+                    {% csrf_token %}
+                    <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhuma movimentação encontrada</div>
+  {% endif %}
+</div>
+{% endblock %}

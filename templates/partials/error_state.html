@@ -1,0 +1,20 @@
+{#
+  Error state template
+  Shows error message when something goes wrong
+  Usage: {% include "partials/error_state.html" with error="Erro ao carregar dados" %}
+#}
+
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+  <h5 class="alert-heading">
+    <i class="bi bi-exclamation-circle me-2"></i>
+    {{ title|default:"Erro" }}
+  </h5>
+  <p>{{ error|default:"Ocorreu um erro inesperado. Por favor, tente novamente." }}</p>
+  {% if retry_url %}
+    <hr>
+    <a href="{{ retry_url }}" class="btn btn-sm btn-outline-danger">
+      <i class="bi bi-arrow-clockwise me-1"></i> Tentar Novamente
+    </a>
+  {% endif %}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+</div>

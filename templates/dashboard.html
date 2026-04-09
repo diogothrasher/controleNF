@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load currency %}
+{% block content %}
+<div class="dashboard-hero mb-2">
+  <div class="dashboard-hero-main">
+    <div class="dashboard-user-chip">
+      <i class="bi bi-person-circle"></i>
+      <div>
+        <div class="dashboard-user-label">Usuário logado</div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="dashboard-user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+          <a href="/accounts/logout/" class="dashboard-logout-link" title="Sair">Sair</a>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-date-wrap text-md-end">
+      <div class="dashboard-date-label">Agora</div>
+      <div class="dashboard-date-main" id="dashboardDate">--</div>
+      <div class="dashboard-time-main" id="dashboardTime">--:--:--</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4 dashboard-kpi-row">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted stat-label">Total de Notas</div>
+          <div class="fs-4 fw-bold">{{ total_nfs|default:"0" }}</div>
+          <div class="text-muted">notas cadastradas</div>
+        </div>
+        <div class="stat-icon stat-icon-primary"><i class="bi bi-file-earmark-text"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted stat-label">Pendentes</div>
+          <div class="fs-4 fw-bold">{{ pendentes|default:"0" }}</div>
+          <div class="text-muted">aguardando processamento</div>
+        </div>
+        <div class="stat-icon stat-icon-warning"><i class="bi bi-clock"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted stat-label">Encaminhadas</div>
+          <div class="fs-4 fw-bold">{{ encaminhadas|default:"0" }}</div>
+          <div class="text-muted">enviadas para próxima etapa</div>
+        </div>
+        <div class="stat-icon stat-icon-teal"><i class="bi bi-send-check"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted stat-label">Devolvidas</div>
+          <div class="fs-4 fw-bold">{{ devolvidas|default:"0" }}</div>
+          <div class="text-muted">retornaram para correção</div>
+        </div>
+        <div class="stat-icon stat-icon-success"><i class="bi bi-arrow-counterclockwise"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card-soft p-3 text-white dashboard-value-card">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-currency-dollar fs-5"></i>
+        <div>Valor Total em NFs</div>
+      </div>
+      <div class="fs-3 fw-bold mt-2">R$ {{ valor_total|br_money }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="text-muted stat-label"><span class="icon-chip icon-blue"><i class="bi bi-building"></i></span>Secretarias</div>
+      <div class="fs-4 fw-bold">{{ secretarias|default:"0" }}</div>
+      <div class="text-muted">cadastradas</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="text-muted stat-label"><span class="icon-chip icon-violet"><i class="bi bi-truck"></i></span>Fornecedores</div>
+      <div class="fs-4 fw-bold">{{ fornecedores|default:"0" }}</div>
+      <div class="text-muted">cadastrados</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-soft p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="fw-semibold">Notas Fiscais Recentes</div>
+    <a href="/documentos/notas/" class="text-primary">Ver todas</a>
+  </div>
+  {% if recentes_cards %}
+    <div class="table-responsive">
+      <table class="table dashboard-notas-table">
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Fornecedor</th>
+            <th>Valor</th>
+            <th>Status</th>
+            <th class="text-end">Histórico</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for card in recentes_cards %}
+          <tr class="nf-main-row">
+            <td>{{ card.nota.numero }}/{{ card.nota.serie }}</td>
+            <td>{{ card.nota.fornecedor.razao_social }}</td>
+            <td>R$ {{ card.nota.valor|br_money }}</td>
+            <td>
+              <form method="post" action="/documentos/notas/{{ card.nota.id }}/status/" class="status-inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="/">
+                <select name="status" class="form-select form-select-sm status-select" data-colorize-status="true">
+                  {% for key,label in status_choices %}
+                    <option value="{{ key }}" {% if card.nota.status == key %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary status-save-btn" title="Salvar status">OK</button>
+              </form>
+              <div class="nf-status-date">
+                {% if card.status_data %}Alterado em {{ card.status_data|date:"d/m/Y H:i" }}{% else %}Sem histórico{% endif %}
+              </div>
+            </td>
+            <td class="text-end">
+              <button
+                type="button"
+                class="nf-expand-btn"
+                data-target="nf-history-{{ card.nota.id }}"
+                aria-expanded="false"
+                title="Ver movimentações"
+              >
+                <span class="nf-expand-symbol">+</span>
+              </button>
+            </td>
+          </tr>
+          <tr id="nf-history-{{ card.nota.id }}" class="nf-history-row d-none">
+            <td colspan="5">
+              {% if card.movimentacoes %}
+                <div class="nf-history-list">
+                  {% for mov in card.movimentacoes %}
+                  <div class="nf-history-item">
+                    <div class="nf-history-time">{{ mov.data_movimentacao|date:"d/m/Y H:i" }}</div>
+                    <div class="nf-history-type">{{ mov.tipo_movimentacao }}</div>
+                    <div class="nf-history-flow">
+                      {% if mov.has_previous %}
+                      <span class="status-pill status-{{ mov.status_anterior_tone }}">{{ mov.status_anterior_label }}</span>
+                      <i class="bi bi-arrow-right-short"></i>
+                      {% endif %}
+                      <span class="status-pill status-{{ mov.status_novo_tone }}">{{ mov.status_novo_label }}</span>
+                    </div>
+                    <div class="nf-history-user">{{ mov.responsavel }}</div>
+                  </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="nf-history-empty">Sem movimentações registradas para esta nota.</div>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-file-earmark"></i>
+      <div>Nenhuma nota fiscal cadastrada</div>
+      <a href="/documentos/notas/novo/" class="text-primary">Cadastrar primeira nota</a>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  (function () {
+    var dateEl = document.getElementById("dashboardDate");
+    var timeEl = document.getElementById("dashboardTime");
+    if (!dateEl || !timeEl) return;
+
+    function updateClock() {
+      var now = new Date();
+      dateEl.textContent = now.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+      timeEl.textContent = now.toLocaleTimeString("pt-BR");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  })();
+
+  (function () {
+    var buttons = document.querySelectorAll(".nf-expand-btn");
+    if (!buttons.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var row = document.getElementById(targetId);
+        if (!row) return;
+
+        var isHidden = row.classList.contains("d-none");
+        row.classList.toggle("d-none");
+        btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+        btn.classList.toggle("open", isHidden);
+        var symbol = btn.querySelector(".nf-expand-symbol");
+        if (symbol) symbol.textContent = isHidden ? "−" : "+";
+      });
+    });
+  })();
+</script>
+{% endblock %}

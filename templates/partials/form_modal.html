@@ -1,0 +1,90 @@
+{#
+  Modal form wrapper
+  Inherits from form_base.html for DRY principle
+  Usage: Include in modal container with HTMX
+#}
+<div class="modal fade show" style="display:block; background: rgba(0,0,0,.4);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-bottom-0">
+        <h5 class="modal-title">{{ titulo|default:"Formulário" }}</h5>
+        <button type="button" class="btn-close" aria-label="Fechar"
+                onclick="document.getElementById('modal').innerHTML = ''"></button>
+      </div>
+      <div class="modal-body">
+        {# Extend form_base structure with modal-specific attributes #}
+        <div class="form-wrapper modal-form">
+          <form method="POST"
+                {% if action %}action="{{ action }}"{% endif %}
+                hx-post="{% if action %}{{ action }}{% endif %}"
+                hx-target="#modal"
+                hx-swap="innerHTML"
+                class="form">
+            {% csrf_token %}
+
+            {# Form-level errors #}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                <strong>Erros:</strong> {{ form.non_field_errors }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endif %}
+
+            {# Hidden fields #}
+            {% for hidden in form.hidden_fields %}
+              {{ hidden }}
+            {% endfor %}
+
+            {# Visible fields #}
+            <div class="form-fields">
+              {% for field in form.visible_fields %}
+                {% include "partials/form_field.html" with field=field %}
+              {% endfor %}
+            </div>
+
+            {# Modal footer buttons #}
+            <div class="modal-footer border-top-0 mt-4 pt-3">
+              <button type="button" class="btn btn-outline-secondary"
+                      onclick="document.getElementById('modal').innerHTML = ''">
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <span class="submit-text">Salvar</span>
+                <span class="submit-spinner spinner-border spinner-border-sm ms-2"
+                      style="display:none;"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Modal form submit handler
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.modal-form form');
+    if (form) {
+      form.addEventListener('submit', function() {
+        const spinner = form.querySelector('.submit-spinner');
+        const text = form.querySelector('.submit-text');
+        if (spinner && text) {
+          spinner.style.display = 'inline-block';
+          text.textContent = 'Salvando...';
+        }
+      });
+    }
+  });
+
+  // Close modal on success (HTMX callback)
+  htmx?.on('htmx:afterSwap', function(event) {
+    const modal = document.querySelector('.modal-form');
+    if (modal && !document.querySelector('.form-wrapper form')) {
+      // If form is gone, assume success - close modal
+      setTimeout(() => {
+        document.getElementById('modal').innerHTML = '';
+      }, 1500);
+    }
+  });
+</script>

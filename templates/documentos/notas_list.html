@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load currency %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Notas Fiscais</div>
+    <div class="page-sub">Controle de notas fiscais e documentos</div>
+  </div>
+  <a class="btn btn-primary" href="/documentos/notas/novo/">Nova Nota Fiscal</a>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="row g-2" method="get">
+    <div class="col-md-4">
+      <input class="form-control" name="q" placeholder="Buscar por número, fornecedor, processo Betha ou CNPJ..." value="{{ q }}">
+    </div>
+    <div class="col-md-2">
+      <input type="date" class="form-control" name="data_ini" value="{{ data_ini }}">
+    </div>
+    <div class="col-md-2">
+      <input type="date" class="form-control" name="data_fim" value="{{ data_fim }}">
+    </div>
+    <div class="col-md-2">
+      <select class="form-select" name="status">
+        <option value="">Todos os status</option>
+        {% for key,label in status_choices %}
+          <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-12 text-end">
+      <a href="/documentos/notas/" class="btn btn-outline-secondary btn-sm">Limpar filtros</a>
+    </div>
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if notas_cards %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Fornecedor</th>
+            <th>Secretaria</th>
+            <th>Valor</th>
+            <th>Status</th>
+            <th>Status alterado em</th>
+            <th class="text-end">Histórico</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for card in notas_cards %}
+          <tr class="nf-main-row">
+            <td>{{ card.nota.numero }}/{{ card.nota.serie }}</td>
+            <td>{{ card.nota.fornecedor.razao_social }}</td>
+            <td>{{ card.nota.secretaria_atual.sigla }}</td>
+            <td>R$ {{ card.nota.valor|br_money }}</td>
+            <td>
+              <form method="post" action="/documentos/notas/{{ card.nota.id }}/status/" class="status-inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="/documentos/notas/">
+                <select name="status" class="form-select form-select-sm status-select" data-colorize-status="true">
+                  {% for key,label in status_choices %}
+                    <option value="{{ key }}" {% if card.nota.status == key %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary status-save-btn" title="Salvar status">OK</button>
+              </form>
+            </td>
+            <td>{% if card.nota.status_alterado_em %}{{ card.nota.status_alterado_em|date:"d/m/Y H:i" }}{% else %}-{% endif %}</td>
+            <td class="text-end">
+              <button
+                type="button"
+                class="nf-expand-btn"
+                data-target="nf-history-notas-{{ card.nota.id }}"
+                aria-expanded="false"
+                title="Ver histórico de status"
+              >
+                <span class="nf-expand-symbol">+</span>
+              </button>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <a href="/documentos/notas/{{ card.nota.id }}/editar/" class="action-icon" title="Editar" aria-label="Editar"><i class="bi bi-pencil-square"></i></a>
+                {% if request.user.username|lower == "diogo" %}
+                  <form method="post" action="/excluir/nota-fiscal/{{ card.nota.id }}/" class="d-inline" onsubmit="return confirm('Confirmar exclusão deste registro?');">
+                    {% csrf_token %}
+                    <button type="submit" class="action-icon action-delete" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          <tr id="nf-history-notas-{{ card.nota.id }}" class="nf-history-row d-none">
+            <td colspan="8">
+              {% if card.historico %}
+                <div class="nf-history-list">
+                  {% for item in card.historico %}
+                  <div class="nf-history-item">
+                    <div class="nf-history-time">{{ item.data_mudanca|date:"d/m/Y H:i" }}</div>
+                    <div class="nf-history-type">{{ item.tipo_movimentacao }}</div>
+                    <div class="nf-history-flow">
+                      {% if item.has_previous %}
+                      <span class="status-pill status-{{ item.status_anterior_tone }}">{{ item.status_anterior_label }}</span>
+                      <i class="bi bi-arrow-right-short"></i>
+                      {% endif %}
+                      <span class="status-pill status-{{ item.status_novo_tone }}">{{ item.status_novo_label }}</span>
+                    </div>
+                    <div class="nf-history-user">{{ item.responsavel }}</div>
+                  </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="nf-history-empty">Sem histórico de mudança para esta nota.</div>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhuma nota fiscal encontrada</div>
+  {% endif %}
+</div>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".nf-expand-btn");
+    if (!buttons.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var row = document.getElementById(targetId);
+        if (!row) return;
+
+        var isHidden = row.classList.contains("d-none");
+        row.classList.toggle("d-none");
+        btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+        btn.classList.toggle("open", isHidden);
+        var symbol = btn.querySelector(".nf-expand-symbol");
+        if (symbol) symbol.textContent = isHidden ? "−" : "+";
+      });
+    });
+  })();
+</script>
+{% endblock %}

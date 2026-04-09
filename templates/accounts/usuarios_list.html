@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <div class="page-title">Usuários</div>
+    <div class="page-sub">Cadastro e permissões</div>
+  </div>
+  <a class="btn btn-primary" href="/accounts/usuarios/novo/">Novo Usuário</a>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <form class="d-flex" method="get">
+    <input class="form-control" name="q" placeholder="Buscar usuários..." value="{{ q }}">
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  {% if usuarios %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Usuário</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Perfil</th>
+            <th>Ativo</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in usuarios %}
+          <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.get_full_name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>{% if u.is_active %}Sim{% else %}Não{% endif %}</td>
+            <td class="text-end">
+              <a href="/accounts/usuarios/{{ u.id }}/editar/" class="action-icon me-2" title="Editar" aria-label="Editar">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              {% if can_delete_records %}
+                <form method="post" action="/accounts/usuarios/{{ u.id }}/excluir/" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-link p-0 text-danger" title="Excluir">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">Nenhum usuário encontrado</div>
+  {% endif %}
+</div>
+{% endblock %}
