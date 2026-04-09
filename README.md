@@ -106,6 +106,7 @@ python manage.py backup_db --output backup.json
   - Ticket: placa + data + horário.
   - Empenho: número único por secretaria.
 - Histórico é imutável (sem exclusão via UI).
+- A interface suporta alternância entre modo claro e modo escuro, com persistência no navegador.
 
 ## Documentação Completa
 - Índice principal: `docs/README_PROJETO.md`

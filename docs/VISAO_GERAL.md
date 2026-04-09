@@ -50,5 +50,6 @@ O **Controle NF (SECON)** é um sistema interno da gestão municipal para contro
 - Mudança de status da nota em linha (Dashboard e tela de Notas)
 - Histórico de status com data/hora, origem manual/automática e responsável
 - Transição automática: `Recebida -> Em análise` após 1 minuto
+- Alternância de tema claro/escuro com persistência local no navegador
 - Máscaras BR para data e telefone
 - Formatação monetária/númerica PT-BR nas telas
