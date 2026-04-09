@@ -351,6 +351,37 @@ h6,
   background-color: #17263d;
 }
 
+[data-theme="dark"] .card-soft .table-responsive {
+  background: #0f1b2d;
+  border: 1px solid #23344d;
+  border-radius: 14px;
+}
+
+[data-theme="dark"] .dashboard-notas-table {
+  margin-bottom: 0;
+}
+
+[data-theme="dark"] .dashboard-notas-table thead th {
+  background: #122032;
+}
+
+[data-theme="dark"] .dashboard-notas-table .nf-main-row td {
+  background: #111c2d;
+}
+
+[data-theme="dark"] .dashboard-notas-table .nf-main-row:hover td {
+  background: #17263d;
+}
+
+[data-theme="dark"] .dashboard-notas-table .nf-history-row td {
+  background: #0f1b2d;
+  box-shadow: inset 0 1px 0 #23344d;
+}
+
+[data-theme="dark"] .dashboard-notas-table .nf-history-item {
+  background: #122032;
+}
+
 [data-theme="dark"] .text-primary,
 [data-theme="dark"] a.text-primary {
   color: #8bb9ff !important;
