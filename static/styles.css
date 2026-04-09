@@ -118,6 +118,23 @@ h6,
   flex: 0 0 42px;
 }
 
+.dashboard-theme-toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  justify-content: center;
+  flex: 0 0 32px;
+  background: #f2f7ff;
+  border-color: #bdd3f5;
+  color: #1e5dc2;
+}
+
+.dashboard-theme-toggle:hover {
+  background: #e6f0ff;
+  color: #154494;
+}
+
 .theme-toggle-mobile {
   min-width: 42px;
 }
@@ -371,6 +388,17 @@ h6,
   color: #d9e5f5;
   border-color: #314868;
   background: #122032;
+}
+
+[data-theme="dark"] .dashboard-theme-toggle {
+  background: #122032;
+  border-color: #314868;
+  color: #d9e5f5;
+}
+
+[data-theme="dark"] .dashboard-theme-toggle:hover {
+  background: #17263d;
+  color: #ffffff;
 }
 
 [data-theme="dark"] .dashboard-logout-link:hover {

@@ -41,7 +41,7 @@
           <div class="brand-title">Controle NF</div>
           <div class="brand-sub">Gestão Municipal</div>
         </div>
-        <button type="button" class="theme-toggle theme-toggle-sidebar" id="themeToggle" aria-label="Alternar modo escuro" title="Alternar tema">
+        <button type="button" class="theme-toggle theme-toggle-sidebar js-theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
           <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
           <span class="theme-toggle-label visually-hidden">Modo escuro</span>
         </button>
@@ -118,7 +118,7 @@
         </button>
         <div class="fw-semibold">Controle NF</div>
         <div class="d-flex align-items-center gap-2">
-          <button type="button" class="btn btn-outline-secondary theme-toggle-mobile" id="themeToggleMobile" aria-label="Alternar modo escuro">
+          <button type="button" class="btn btn-outline-secondary theme-toggle-mobile js-theme-toggle" aria-label="Alternar modo escuro">
             <i class="bi bi-moon-stars-fill"></i>
           </button>
           <a href="/accounts/logout/" class="btn btn-outline-secondary" aria-label="Sair">
@@ -146,8 +146,7 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var toggle = document.getElementById('themeToggle');
-      var mobileToggle = document.getElementById('themeToggleMobile');
+      var toggles = Array.from(document.querySelectorAll('.js-theme-toggle'));
 
       function currentTheme() {
         return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -161,8 +160,7 @@
         } catch (error) {
         }
 
-        [toggle, mobileToggle].forEach(function (button) {
-          if (!button) return;
+        toggles.forEach(function (button) {
           var icon = button.querySelector('i');
           if (icon) {
             icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
@@ -170,22 +168,21 @@
           button.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
         });
 
-        var label = toggle ? toggle.querySelector('.theme-toggle-label') : null;
-        if (label) {
-          label.textContent = isDark ? 'Modo claro' : 'Modo escuro';
-        }
+        toggles.forEach(function (button) {
+          var label = button.querySelector('.theme-toggle-label');
+          if (label) {
+            label.textContent = isDark ? 'Modo claro' : 'Modo escuro';
+          }
+        });
       }
 
       function toggleTheme() {
         applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
       }
 
-      if (toggle) {
-        toggle.addEventListener('click', toggleTheme);
-      }
-      if (mobileToggle) {
-        mobileToggle.addEventListener('click', toggleTheme);
-      }
+      toggles.forEach(function (button) {
+        button.addEventListener('click', toggleTheme);
+      });
 
       applyTheme(currentTheme());
     })();

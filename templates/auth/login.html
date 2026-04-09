@@ -37,7 +37,7 @@
                 <div class="page-sub">Acesso institucional</div>
               </div>
             </div>
-            <button type="button" class="theme-toggle px-3 py-2 w-auto mb-0" id="loginThemeToggle" aria-label="Alternar modo escuro">
+            <button type="button" class="theme-toggle px-3 py-2 w-auto mb-0 js-theme-toggle" aria-label="Alternar modo escuro">
               <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
             </button>
           </div>
@@ -63,8 +63,8 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var toggle = document.getElementById('loginThemeToggle');
-      if (!toggle) return;
+      var toggles = Array.from(document.querySelectorAll('.js-theme-toggle'));
+      if (!toggles.length) return;
 
       function currentTheme() {
         return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -78,15 +78,19 @@
         } catch (error) {
         }
 
-        var icon = toggle.querySelector('i');
-        if (icon) {
-          icon.className = isDark ? 'bi bi-sun-fill theme-toggle-icon' : 'bi bi-moon-stars-fill theme-toggle-icon';
-        }
-        toggle.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+        toggles.forEach(function (toggle) {
+          var icon = toggle.querySelector('i');
+          if (icon) {
+            icon.className = isDark ? 'bi bi-sun-fill theme-toggle-icon' : 'bi bi-moon-stars-fill theme-toggle-icon';
+          }
+          toggle.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+        });
       }
 
-      toggle.addEventListener('click', function () {
-        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+        });
       });
 
       applyTheme(currentTheme());

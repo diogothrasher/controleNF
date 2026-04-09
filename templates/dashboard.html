@@ -9,6 +9,10 @@
         <div class="dashboard-user-label">Usuário logado</div>
         <div class="d-flex align-items-center gap-2">
           <div class="dashboard-user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+          <button type="button" class="theme-toggle dashboard-theme-toggle js-theme-toggle" aria-label="Alternar modo escuro" title="Alternar tema">
+            <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
+            <span class="theme-toggle-label visually-hidden">Modo escuro</span>
+          </button>
           <a href="/accounts/logout/" class="dashboard-logout-link" title="Sair">Sair</a>
         </div>
       </div>
