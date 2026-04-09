@@ -82,8 +82,11 @@ h6,
   border-radius: 14px;
 }
 
+.brand-copy {
+  min-width: 0;
+}
+
 .theme-toggle {
-  width: 100%;
   border: 1px solid var(--sidebar-border);
   background: rgba(255, 255, 255, 0.72);
   color: var(--text);
@@ -94,7 +97,6 @@ h6,
   justify-content: space-between;
   gap: 10px;
   font-weight: 700;
-  margin-bottom: 14px;
   transition: 0.2s ease;
 }
 
@@ -105,6 +107,15 @@ h6,
 
 .theme-toggle-icon {
   font-size: 1rem;
+}
+
+.theme-toggle-sidebar {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin-left: auto;
+  justify-content: center;
+  flex: 0 0 42px;
 }
 
 .theme-toggle-mobile {

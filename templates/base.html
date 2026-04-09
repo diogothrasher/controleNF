@@ -37,15 +37,15 @@
     <aside class="sidebar" id="sidebarMenu">
       <div class="brand">
         <div class="brand-icon"><i class="bi bi-receipt"></i></div>
-        <div>
+        <div class="brand-copy">
           <div class="brand-title">Controle NF</div>
           <div class="brand-sub">Gestão Municipal</div>
         </div>
+        <button type="button" class="theme-toggle theme-toggle-sidebar" id="themeToggle" aria-label="Alternar modo escuro" title="Alternar tema">
+          <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
+          <span class="theme-toggle-label visually-hidden">Modo escuro</span>
+        </button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar modo escuro">
-        <i class="bi bi-moon-stars-fill theme-toggle-icon" aria-hidden="true"></i>
-        <span class="theme-toggle-label">Modo escuro</span>
-      </button>
       <nav class="nav flex-column">
         <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
           <i class="bi bi-grid"></i> Dashboard
